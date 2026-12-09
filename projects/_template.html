@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Template for new project pages: copy, rename, fill in, and remove the noindex tag. Not linked from the site. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[PROJECT TITLE] — Ravon Henson</title>
+  <meta name="description" content="[ONE-SENTENCE DESCRIPTION]">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/_template.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/_template.html">
+  <meta property="og:title" content="[PROJECT TITLE] — Ravon Henson">
+  <meta property="og:description" content="[ONE-SENTENCE DESCRIPTION]">
+  <!-- [OG IMAGE] A 1200×630 still from this project works best -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#backend">A · Backend &amp; networking</a></p>
+      <h1 class="project-head__title">[PROJECT TITLE]</h1>
+      <p class="project-head__lede">[LEDE — one or two sentences on what this is and why it is hard]</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>[STATUS]</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>[STACK]</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd><a href="[REPO URL]">[REPO URL]</a></dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <div class="media__placeholder">[CAPTURE — hero capture]</div>
+        <!-- Replace the placeholder with:
+        <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+          <source src="/assets/[NAME].mp4" type="video/mp4">
+        </video>
+        -->
+        <figcaption>[CAPTION]</figcaption>
+      </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="section-title">Overview</h2>
+      <div class="prose">
+        <p>[OVERVIEW]</p>
+      </div>
+    </section>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture" class="section-title">Architecture</h2>
+      <div class="prose">
+        <p>[ARCHITECTURE — components, data flow, and the decisions that matter]</p>
+      </div>
+    </section>
+    <section aria-labelledby="benchmarks">
+      <h2 id="benchmarks" class="section-title">Benchmarks</h2>
+      <figure class="metrics">
+        <dl class="tiles">
+          <div><dt>[METRIC]</dt><dd>—</dd></div>
+          <div><dt>[METRIC]</dt><dd>—</dd></div>
+          <div><dt>[METRIC]</dt><dd>—</dd></div>
+          <div><dt>[METRIC]</dt><dd>—</dd></div>
+        </dl>
+        <figcaption>Placeholder · results pending · [HARDWARE]</figcaption>
+      </figure>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>[HARDWARE] · [CONFIGURATION]</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col" class="num">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">[METRIC]</th><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">[METRIC]</th><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">[METRIC]</th><td class="num">[VALUE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method" class="section-title">Method</h2>
+      <div class="prose">
+        <p>[METHOD — load generation, hardware, run length, and how to reproduce]</p>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations &amp; next</h2>
+      <div class="prose">
+        <p>[LIMITATIONS]</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#backend">← Back to Backend &amp; networking</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>

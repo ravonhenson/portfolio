@@ -1,0 +1,982 @@
+/* ==========================================================================
+   ravon.tech — v1
+   One narrow column, small type, quiet rules. Projects as tables with a
+   status column; rendering work carries captures, the flagship service a
+   metric panel.
+   ========================================================================== */
+
+/* Fonts — self-hosted, latin subset, SIL OFL (license in assets/fonts/) */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/plex-sans-var-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/plex-mono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/plex-mono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Color — light. Every text color is ≥ 4.5:1 on its background;
+     --color-faint is for dots and rules only, never text. */
+  --color-bg: #ffffff;
+  --color-surface: #f3f3f3;
+  --color-ink: #111111;
+  --color-muted: #6b6b6b;
+  --color-faint: #a3a3a3;
+  --color-rule: #e8e8e8;
+  --color-seg-1: #d9d9d9;
+  --color-seg-2: #c4c4c4;
+  --color-wip: #8a5600;
+  --color-focus: #111111;
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--2: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);   /* 12 → 13px */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);  /* 13 → 14px */
+  --step-0: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);      /* 15 → 16px */
+  --step-1: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);          /* thesis, titles */
+
+  /* Spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(3rem, 2rem + 3vw, 4.5rem);   /* between sections */
+  --space-xl: clamp(3rem, 2rem + 6vw, 7rem);    /* top of page */
+
+  /* Layout */
+  --col: 40rem;
+  --gutter: 1.25rem;
+  --status-col: 7.5rem;
+  --overhang: 0rem;       /* how far visuals extend under the status column */
+  --radius: 6px;
+  --rule: 1px solid var(--color-rule);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f0f0f;
+    --color-surface: #171717;
+    --color-ink: #ededed;
+    --color-muted: #949494;
+    --color-faint: #5f5f5f;
+    --color-rule: #242424;
+    --color-seg-1: #2b2b2b;
+    --color-seg-2: #3a3a3a;
+    --color-wip: #e0a44a;
+    --color-focus: #ededed;
+  }
+}
+
+@media (min-width: 30rem) {
+  :root {
+    --overhang: var(--status-col);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Page column
+   ========================================================================== */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* wide tables scroll inside their own box */
+  gap: var(--space-l);
+  max-width: var(--col);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter) var(--space-xl);
+}
+
+.site-footer {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+
+/* Section heading used by Experience, Contact and project-page sections */
+.section-title {
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================================
+   Intro
+   ========================================================================== */
+
+.intro__name {
+  font-size: var(--step-0);
+  font-weight: 500;
+}
+
+.intro__role {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.intro__thesis {
+  margin-top: 1.75rem;
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.intro__body {
+  margin-top: var(--space-s);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Field sections
+   ========================================================================== */
+
+.field__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3xs) var(--space-xs);
+  padding-bottom: 0.6rem;
+  border-bottom: var(--rule);
+
+  h2 {
+    font-size: var(--step-0);
+    font-weight: 500;
+  }
+}
+
+.field__key {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.field__sub {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+
+.field__line {
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   Project table
+   ========================================================================== */
+
+.projects {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  th {
+    padding: 0.9rem 0 0.4rem;
+    font-size: var(--step--1);
+    font-weight: 400;
+    text-align: left;
+    color: var(--color-muted);
+
+    &:last-child {
+      width: var(--status-col);
+      text-align: right;
+    }
+  }
+
+  td {
+    padding-block: 0.85rem;
+    border-top: var(--rule);
+    vertical-align: top;
+  }
+
+  /* Narrow screens: one stacked cell per row, status above the title */
+  @media (max-width: 29.99rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule);
+    }
+
+    td {
+      display: block;
+      border-top: 0;
+    }
+
+    td.status {
+      order: -1;
+      padding-bottom: 0;
+      padding-left: 0;
+      text-align: left;
+    }
+  }
+}
+
+.project__title {
+  font-size: var(--step-0);
+  font-weight: 500;
+
+  a {
+    text-decoration: none;
+
+    &::after {
+      content: " \2192";
+      color: var(--color-faint);
+    }
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* Row labels such as "Demos" */
+  &.project__title--label {
+    color: var(--color-muted);
+  }
+}
+
+.project__desc {
+  max-width: 58ch;
+  margin-top: 0.2rem;
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin-top: 0.45rem;
+  font-size: var(--step--2);
+  color: var(--color-muted);
+
+  li::before {
+    content: "#";
+  }
+}
+
+td.status {
+  padding-left: var(--space-s);
+  font-size: var(--step--1);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  vertical-align: 0.1em;
+  background: var(--color-faint);
+}
+
+.status--wip {
+  color: var(--color-wip);
+
+  .dot {
+    background: var(--color-wip);
+  }
+}
+
+.status--planned .dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-faint);
+}
+
+/* Finished and usable, still being worked on */
+.status--done {
+  color: var(--color-ink);
+
+  .dot {
+    background: var(--color-ink);
+  }
+}
+
+.status__note {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: var(--step--2);
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   Visuals inside a project row — span the full text column
+   ========================================================================== */
+
+.media,
+.breakdown,
+.metrics {
+  width: calc(100% + var(--overhang));
+  margin-top: 0.9rem;
+}
+
+.media {
+  display: grid;
+  gap: 0.4rem;
+
+  video,
+  img,
+  .media__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    object-fit: cover;
+  }
+
+  figcaption {
+    font-size: var(--step--2);
+    color: var(--color-muted);
+  }
+}
+
+.media__placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* Two captures side by side, e.g. offline reference vs real time */
+.media-pair {
+  display: grid;
+  gap: var(--space-s);
+
+  @media (min-width: 36rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .media {
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+/* Frame breakdown / benchmark bar */
+.breakdown__label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-s);
+  margin-bottom: 0.35rem;
+  font-size: var(--step--2);
+  color: var(--color-muted);
+}
+
+.breakdown__bar {
+  display: flex;
+  gap: 2px;
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+
+  span {
+    flex: 1 1 0; /* set flex-grow to each pass's ms */
+    background: var(--color-seg-1);
+
+    &:nth-child(even) {
+      background: var(--color-seg-2);
+    }
+  }
+}
+
+.breakdown__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.45rem;
+  font-size: var(--step--2);
+  color: var(--color-muted);
+
+  li::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.35rem;
+    border-radius: 2px;
+    vertical-align: -0.05em;
+    background: var(--color-seg-1);
+  }
+
+  li:nth-child(even)::before {
+    background: var(--color-seg-2);
+  }
+
+  li.breakdown__headroom::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-faint);
+  }
+
+  b {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+}
+
+/* Metric panel for the flagship service */
+.metrics {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+
+  figcaption {
+    font-size: var(--step--2);
+    color: var(--color-muted);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-rule);
+
+  @media (min-width: 34rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.7rem 0.75rem;
+    background: var(--color-surface);
+  }
+
+  dt {
+    font-size: var(--step--2);
+    line-height: 1.35;
+    color: var(--color-muted);
+  }
+
+  dd {
+    order: -1;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  .axis { stroke: var(--color-faint); stroke-width: 1; }
+  .grid { stroke: var(--color-rule); stroke-width: 1; }
+  .budget { stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+  text {
+    font: 12px var(--font-sans);
+    fill: var(--color-muted);
+  }
+
+  .empty {
+    font-family: var(--font-mono);
+  }
+
+  /* The SVG scales down on phones; scale its labels up so they stay ~11px */
+  @media (max-width: 34rem) {
+    text {
+      font-size: 20px;
+    }
+  }
+}
+
+/* ==========================================================================
+   Demos carousel — CSS scroll-snap; works with touch, trackpad, wheel and
+   keyboard (the region is focusable). main.js adds ← / → buttons.
+   ========================================================================== */
+
+.carousel {
+  width: calc(100% + var(--overhang));
+  margin-top: 0.9rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+  padding-bottom: var(--space-2xs);
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  /* The next card always peeks in, so it reads as scrollable */
+  grid-auto-columns: min(78%, 17.5rem);
+  gap: var(--space-s);
+}
+
+.demo {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  scroll-snap-align: start;
+
+  .media__placeholder,
+  video,
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.35rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    object-fit: cover;
+  }
+}
+
+.demo__title {
+  font-size: var(--step--1);
+  font-weight: 500;
+  line-height: 1.4;
+
+  a {
+    text-decoration: none;
+
+    /* Whole card is the link */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &::after {
+    content: " \2192";
+    color: var(--color-faint);
+  }
+
+  &:has(a[href^="http"])::after {
+    content: " \2197";
+  }
+
+  &:not(:has(a)) {
+    color: var(--color-muted);
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+.demo:has(a:hover) .demo__title a {
+  text-decoration-line: underline;
+}
+
+.demo:has(a:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.demo__desc {
+  font-size: var(--step--2);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.demo__status {
+  font-size: var(--step--2);
+  color: var(--color-muted);
+}
+
+.carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3xs);
+  width: calc(100% + var(--overhang));
+  margin-top: var(--space-3xs);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.carousel__btn {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 var(--space-2xs);
+  border: var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface);
+  }
+
+  &:disabled {
+    color: var(--color-faint);
+    cursor: default;
+  }
+}
+
+/* ==========================================================================
+   Experience & contact
+   ========================================================================== */
+
+.experience__list > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-s);
+  padding-block: 0.6rem;
+}
+
+.experience__org {
+  grid-column: 1;
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+
+.experience__notes {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+  font-size: var(--step--1);
+  color: var(--color-muted);
+
+  li {
+    position: relative;
+    padding-left: 1em;
+
+    &::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--color-faint);
+    }
+  }
+}
+
+.experience__dates {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  margin-top: var(--space-xs);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) 1.25rem;
+  margin-top: var(--space-2xs);
+}
+
+/* ==========================================================================
+   Project pages (projects/*.html)
+   ========================================================================== */
+
+.back {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-ink);
+  }
+}
+
+.project-head {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.project-head__crumb {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+
+.project-head__title {
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.project-head__lede {
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+  padding-top: var(--space-xs);
+  border-top: var(--rule);
+  font-size: var(--step--1);
+
+  dt {
+    color: var(--color-muted);
+  }
+}
+
+/* On project pages visuals sit directly in the column */
+.project-page {
+  --overhang: 0rem;
+
+  .media,
+  .metrics {
+    margin-top: 0;
+  }
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-s);
+  text-wrap: pretty;
+}
+
+.data-wrap {
+  overflow-x: auto;
+}
+
+.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+
+  caption {
+    caption-side: bottom;
+    padding-top: var(--space-2xs);
+    font-size: var(--step--2);
+    text-align: left;
+    color: var(--color-muted);
+  }
+
+  th,
+  td {
+    padding: 0.55rem var(--space-s) 0.55rem 0;
+    border-top: var(--rule);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  thead th {
+    border-top: 0;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  tbody th {
+    font-weight: 400;
+  }
+
+  .num {
+    padding-right: 0;
+    padding-left: var(--space-xs);
+    white-space: nowrap;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+  }
+
+  thead .num {
+    white-space: normal;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+  }
+
+  tfoot th,
+  tfoot td {
+    font-weight: 500;
+  }
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-top: var(--space-s);
+  border-top: var(--rule);
+  font-size: var(--step--1);
+}
+
+/* ==========================================================================
+   Motion — the only animation is link-underline color; captures autoplay
+   only via main.js and only when motion is allowed.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* A results table directly under a metric panel */
+.metrics + .data-wrap {
+  margin-top: var(--space-m);
+}
+
+/* Goal marker on a chart (a target, not a measurement) */
+.chart .target {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+/* Unused part of the frame budget */
+.breakdown__bar span.breakdown__headroom {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-faint);
+}
+
+/* Condition or note under a row label in a data table */
+.data th small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: var(--step--2);
+  color: var(--color-muted);
+}

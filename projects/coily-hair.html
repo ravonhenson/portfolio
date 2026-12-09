@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Coily Hair Renderer — Ravon Henson</title>
+  <meta name="description" content="A real-time implementation of Curly-Cue (SIGGRAPH Asia 2024), an offline technique for highly coiled hair.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/coily-hair.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/coily-hair.html">
+  <meta property="og:title" content="Real-Time Coily Hair Renderer — Ravon Henson">
+  <meta property="og:description" content="A real-time implementation of Curly-Cue (SIGGRAPH Asia 2024), an offline technique for highly coiled hair.">
+  <!-- [OG IMAGE] A 1200×630 still from this project works best -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#rendering">B · Real-time rendering</a></p>
+      <h1 class="project-head__title">Real-Time Coily Hair Renderer</h1>
+      <p class="project-head__lede">A real-time implementation of Curly-Cue (SIGGRAPH Asia 2024), an offline technique for highly coiled hair, brought to the frame budget of an interactive renderer.</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>[STATUS]</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>[LANGUAGE] · [API]</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd><a href="[REPO URL]">[REPO URL]</a></dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <div class="media__placeholder">[CAPTURE — real-time coily hair, turntable loop]</div>
+        <!-- Replace the placeholder with:
+        <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+          <source src="/assets/[NAME].mp4" type="video/mp4">
+        </video>
+        -->
+        <figcaption>[CAPTION — strand count, resolution, frame time]</figcaption>
+      </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="section-title">Overview</h2>
+      <div class="prose">
+        <p>Curly-Cue (Wu, Shi, Darke and Kim, SIGGRAPH Asia 2024) introduced geometric methods for highly coiled hair, designed for offline use. This project brings it to real time.</p>
+        <p>[OVERVIEW — what you implemented from the paper, and what “real time” means here: target frame budget and hardware]</p>
+      </div>
+    </section>
+    <section aria-labelledby="comparison">
+      <h2 id="comparison" class="section-title">Offline vs real time</h2>
+      <div class="media-pair">
+        <figure class="media">
+          <div class="media__placeholder">[CAPTURE — offline reference]</div>
+          <!-- Replace the placeholder with:
+          <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+            <source src="/assets/[NAME].mp4" type="video/mp4">
+          </video>
+          -->
+          <figcaption>Offline reference · [RENDER TIME]</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="media__placeholder">[CAPTURE — real-time result]</div>
+          <!-- Replace the placeholder with:
+          <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+            <source src="/assets/[NAME].mp4" type="video/mp4">
+          </video>
+          -->
+          <figcaption>Real time · [FRAME TIME]</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section aria-labelledby="approach">
+      <h2 id="approach" class="section-title">Getting to real time</h2>
+      <div class="prose">
+        <p>[APPROACH — what had to change to fit a frame budget: data layout, GPU stages, approximations, and the quality each one costs]</p>
+      </div>
+    </section>
+    <section aria-labelledby="performance">
+      <h2 id="performance" class="section-title">Performance</h2>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>GPU time per stage. [GPU] · [RESOLUTION] · [DRIVER / OS] · [STRAND COUNT]</caption>
+          <thead>
+            <tr><th scope="col">Stage</th><th scope="col" class="num">GPU time (ms)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">[STAGE]</th><td class="num">[ms]</td></tr>
+            <tr><th scope="row">[STAGE]</th><td class="num">[ms]</td></tr>
+            <tr><th scope="row">[STAGE]</th><td class="num">[ms]</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td class="num">[ms]</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations &amp; next</h2>
+      <div class="prose">
+        <p>[LIMITATIONS — where it diverges from the offline result, and what comes next]</p>
+      </div>
+    </section>
+    <section aria-labelledby="reference">
+      <h2 id="reference" class="section-title">Reference</h2>
+      <div class="prose">
+        <p>Haomiao Wu, Alvin Shi, A.M. Darke and Theodore Kim. 2024. “Curly-Cue: Geometric Methods for Highly Coiled Hair.” <i>SIGGRAPH Asia 2024 Conference Papers</i>. <a href="https://doi.org/10.1145/3680528.3687641">doi:10.1145/3680528.3687641</a> · <a href="https://www.cs.yale.edu/homes/wu-haomiao/publication/curlyCue.html">Project page</a></p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#rendering">← Back to Real-time rendering</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>

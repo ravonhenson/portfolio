@@ -1,13 +1,248 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ravon Henson | Software Engineer</title>
-    <link rel="stylesheet" href="/src/style.css">
-  </head>
-  <body>
-    <h1>Work in Progress</h1>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ravon Henson</title>
+  <meta name="description" content="Ravon Henson is a software engineer working on real-time simulation: backend and networking systems, and rendering in C++ and Vulkan.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ravon.tech/">
+  <meta property="og:title" content="Ravon Henson">
+  <meta property="og:description" content="Software engineer working on real-time simulation: backend and networking systems, and rendering in C++ and Vulkan.">
+  <!-- [OG IMAGE PLACEHOLDER] Add a 1200×630 PNG at assets/og-image.png -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[OG IMAGE ALT TEXT]">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main class="page">
+
+    <header class="intro">
+      <h1 class="intro__name">Ravon Henson <span class="intro__role">· Software engineer</span></h1>
+      <p class="intro__thesis">I build systems where late is wrong.</p>
+      <p class="intro__body">Today I’m a backend engineer at Walmart, where the work is correctness under failure: crash-safe storage, backups that actually restore, services that stay up at scale. I’m moving toward real-time simulation, from games to training simulators, and bringing that discipline with me.</p>
+    </header>
+
+    <!-- A · Backend & networking -->
+    <section class="field" id="backend" aria-labelledby="backend-title">
+      <div class="field__head">
+        <span class="field__key" aria-hidden="true">A</span>
+        <h2 id="backend-title">Backend &amp; networking</h2>
+        <span class="field__sub">Netcode &amp; networked simulation</span>
+      </div>
+      <p class="field__line">Servers that keep a shared world consistent, fast and online.</p>
+
+      <table class="projects">
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <h3 class="project__title"><a href="/projects/authoritative-server.html">Distributed Authoritative Server</a></h3>
+              <p class="project__desc">An authoritative server in C++ for thousands of concurrent players in one dense, constantly interacting battlefield, built on parallel simulation, adaptive workload partitioning, distributed entity ownership and bandwidth-efficient state replication. It investigates and benchmarks new ways to scale real-time simulation across CPU cores and machines while holding strict tick deadlines, low latency and a consistent world state as players crowd together.</p>
+              <ul class="tags" role="list" aria-label="Technologies">
+                <li>C++</li>
+                <li>Parallel simulation</li>
+                <li>Adaptive partitioning</li>
+                <li>Distributed entity ownership</li>
+                <li>State replication</li>
+              </ul>
+              <!-- Metric panel: build targets for now. Replace with measured results and change the caption. -->
+              <figure class="metrics">
+                <dl class="tiles">
+                  <div><dt>Concurrent players</dt><dd>10,000</dd></div>
+                  <div><dt>Tick rate (Hz)</dt><dd>30</dd></div>
+                  <div><dt>p99 tick time (ms)</dt><dd>≤ 25</dd></div>
+                  <div><dt>Bandwidth / player (kbit/s)</dt><dd>≤ 100</dd></div>
+                </dl>
+                <svg class="chart" viewBox="0 -14 600 200" role="img" aria-labelledby="flagship-chart-title">
+                  <title id="flagship-chart-title">Target: p99 tick time at or under 25 ms with 10,000 concurrent players, below the 33.3 ms tick budget at 30 Hz. No measurements yet.</title>
+                  <line class="grid" x1="56" y1="124.0" x2="590" y2="124.0"/>
+                  <line class="grid" x1="56" y1="88.0" x2="590" y2="88.0"/>
+                  <line class="grid" x1="56" y1="52.0" x2="590" y2="52.0"/>
+                  <text x="48" y="164.0" text-anchor="end">0</text>
+                  <text x="48" y="128.0" text-anchor="end">10</text>
+                  <text x="48" y="92.0" text-anchor="end">20</text>
+                  <text x="48" y="56.0" text-anchor="end">30</text>
+                  <text x="48" y="20.0" text-anchor="end">40</text>
+                  <text x="56" y="-2" text-anchor="start">p99 tick (ms)</text>
+                  <text x="56.0" y="178" text-anchor="start">0</text>
+                  <text x="234.0" y="178" text-anchor="middle">4k</text>
+                  <text x="412.0" y="178" text-anchor="middle">8k</text>
+                  <text x="590.0" y="178" text-anchor="end">12k players →</text>
+                  <line class="budget" x1="56" y1="40.1" x2="590" y2="40.1"/>
+                  <text x="586" y="34.1" text-anchor="end">Tick budget · 33.3 ms</text>
+                  <line class="axis" x1="56" y1="160" x2="590" y2="160"/>
+                  <line class="axis" x1="56" y1="16" x2="56" y2="160"/>
+                  <circle class="target" cx="501.0" cy="70.0" r="5"/>
+                  <text x="491.0" y="60.0" text-anchor="end">Target · 10k players, ≤ 25 ms</text>
+                  <text class="empty" x="323" y="124.0" text-anchor="middle">No measurements yet</text>
+                </svg>
+                <figcaption>Targets · not yet measured · [HARDWARE] · 30 Hz</figcaption>
+              </figure>
+            </td>
+            <td class="status status--wip"><span class="dot" aria-hidden="true"></span>In progress</td>
+          </tr>
+          <tr>
+            <td>
+              <h3 class="project__title project__title--label">Demos</h3>
+              <p class="project__desc">More netcode and backend work.</p>
+              <div class="carousel" role="region" aria-label="Backend and networking demos" tabindex="0">
+                <ul class="carousel__track" role="list">
+                  <li class="demo">
+                    <div class="media__placeholder">[CAPTURE — per-client relevance areas]</div>
+                    <h4 class="demo__title"><a href="/projects/interest-management.html">Interest Management Demo</a></h4>
+                    <p class="demo__desc">[ONE-LINE DESCRIPTION — how the server decides which entities each client hears about]</p>
+                    <p class="demo__status"><span class="status--wip"><span class="dot" aria-hidden="true"></span>In progress</span></p>
+                  </li>
+                  <li class="demo">
+                    <div class="media__placeholder">[CAPTURE — predicted client vs server ghost, latency toggles]</div>
+                    <h4 class="demo__title"><a href="/projects/prediction.html">Prediction &amp; Lag Compensation Demo</a></h4>
+                    <p class="demo__desc">Client-side prediction, server reconciliation, lag-compensated hits and dead reckoning, under simulated latency and packet loss.</p>
+                    <p class="demo__status"><span class="status--planned"><span class="dot" aria-hidden="true"></span>Planned</span></p>
+                  </li>
+              <!-- New demo card: copy this <li>, fill it in
+              <li class="demo">
+                <div class="media__placeholder">[CAPTURE — demo]</div>
+                <h4 class="demo__title"><a href="[URL]">[DEMO TITLE]</a></h4>
+                <p class="demo__desc">[ONE-LINE DESCRIPTION]</p>
+                <p class="demo__status"><span class="dot" aria-hidden="true"></span>[STATUS]</p>
+              </li>
+              -->
+                </ul>
+              </div>
+              <div class="carousel__controls" hidden>
+                <button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous demo">←</button>
+                <button type="button" class="carousel__btn" data-dir="1" aria-label="Next demo">→</button>
+              </div>
+            </td>
+            <td class="status">2 demos</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- B · Real-time rendering -->
+    <section class="field" id="rendering" aria-labelledby="rendering-title">
+      <div class="field__head">
+        <span class="field__key" aria-hidden="true">B</span>
+        <h2 id="rendering-title">Real-time rendering</h2>
+        <span class="field__sub">C++ and Vulkan</span>
+      </div>
+      <p class="field__line">Modern techniques inside a frame budget, and offline research brought to real time.</p>
+
+      <table class="projects">
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <h3 class="project__title"><a href="/projects/vulkan-renderer.html">Vulkan Renderer</a></h3>
+              <p class="project__desc">A real-time renderer built on Vulkan, with physically based shading and a full modern frame over heightmap terrain with level of detail.</p>
+              <ul class="tags" role="list" aria-label="Features">
+                <li>PBR + IBL</li>
+                <li>Cascaded shadow maps</li>
+                <li>Clustered forward</li>
+                <li>SSAO</li>
+                <li>TAA</li>
+                <li>HDR tonemapping</li>
+                <li>Terrain + LOD</li>
+              </ul>
+              <figure class="media">
+                <div class="media__placeholder">[CAPTURE — terrain fly-over]</div>
+                <!-- Replace the placeholder with:
+                <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+                  <source src="/assets/[NAME].mp4" type="video/mp4">
+                </video>
+                -->
+                <figcaption>[CAPTION — scene, resolution, frame time]</figcaption>
+              </figure>
+              <div class="breakdown" role="img" aria-label="Target GPU frame time by pass, in milliseconds, against a 4.2 ms budget: Shadows 0.8, Clusters 0.1, SSAO 0.3, Forward 1.4, TAA 0.2, Tonemap 0.1, Other 0.3, headroom 1.0. Not yet measured.">
+                <div class="breakdown__label"><span>Target frame · 3.2 of 4.2 ms (240 fps)</span><span>RTX 4070 Super · 1920×1080</span></div>
+                <!-- Targets, not measurements. Bar width = the 4.2 ms budget; flex-grow = ms per pass. -->
+                <div class="breakdown__bar"><span style="flex-grow: 0.8"></span><span style="flex-grow: 0.1"></span><span style="flex-grow: 0.3"></span><span style="flex-grow: 1.4"></span><span style="flex-grow: 0.2"></span><span style="flex-grow: 0.1"></span><span style="flex-grow: 0.3"></span><span class="breakdown__headroom" style="flex-grow: 1.0"></span></div>
+                <ul class="breakdown__legend" role="list"><li>Shadows <b>0.8</b></li><li>Clusters <b>0.1</b></li><li>SSAO <b>0.3</b></li><li>Forward <b>1.4</b></li><li>TAA <b>0.2</b></li><li>Tonemap <b>0.1</b></li><li>Other <b>0.3</b></li><li class="breakdown__headroom">Headroom <b>1.0</b></li></ul>
+              </div>
+            </td>
+            <td class="status status--done"><span class="dot" aria-hidden="true"></span>Complete<span class="status__note">Still evolving</span></td>
+          </tr>
+          <tr>
+            <td>
+              <h3 class="project__title project__title--label">Demos</h3>
+              <p class="project__desc">More rendering work.</p>
+              <div class="carousel" role="region" aria-label="Rendering demos" tabindex="0">
+                <ul class="carousel__track" role="list">
+                  <li class="demo">
+                    <div class="media__placeholder">[CAPTURE — offline reference vs real time]</div>
+                    <h4 class="demo__title"><a href="/projects/coily-hair.html">Real-Time Coily Hair Renderer</a></h4>
+                    <p class="demo__desc">A real-time implementation of Curly-Cue (SIGGRAPH Asia 2024), an offline technique for highly coiled hair.</p>
+                    <p class="demo__status"><span class="dot" aria-hidden="true"></span>[STATUS]</p>
+                  </li>
+                  <li class="demo">
+                    <div class="media__placeholder">[CAPTURE — rotating globe]</div>
+                    <h4 class="demo__title"><a href="https://github.com/ravonhenson/globe-renderer">Globe Renderer</a></h4>
+                    <p class="demo__desc">A Vulkan app that maps the Natural Earth raster basemap onto an icosphere, with directional lighting.</p>
+                    <p class="demo__status"><span class="dot" aria-hidden="true"></span>[STATUS]</p>
+                  </li>
+              <!-- New demo card: copy this <li>, fill it in
+              <li class="demo">
+                <div class="media__placeholder">[CAPTURE — demo]</div>
+                <h4 class="demo__title"><a href="[URL]">[DEMO TITLE]</a></h4>
+                <p class="demo__desc">[ONE-LINE DESCRIPTION]</p>
+                <p class="demo__status"><span class="dot" aria-hidden="true"></span>[STATUS]</p>
+              </li>
+              -->
+                </ul>
+              </div>
+              <div class="carousel__controls" hidden>
+                <button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous demo">←</button>
+                <button type="button" class="carousel__btn" data-dir="1" aria-label="Next demo">→</button>
+              </div>
+            </td>
+            <td class="status">2 demos</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="section-title">Experience</h2>
+      <ol class="experience__list" role="list">
+        <li><span>Software Engineer, Backend</span><span class="experience__dates"><time datetime="2026-07">2026</time> – Now</span><span class="experience__org">Walmart Global Tech</span><ul class="experience__notes" role="list"><li>Backend services and on-call ownership for enterprise data-protection infrastructure.</li></ul></li>
+        <li><span>Undergraduate Research Assistant</span><span class="experience__dates"><time datetime="2025-09">2025</time> – <time datetime="2026-05">2026</time></span><span class="experience__org">Visual Computing Lab, Virginia Tech</span><ul class="experience__notes" role="list"><li>Real-time 3D simulation for browser and VR, running on a shared backend.</li></ul></li>
+        <li><span>Software Engineer Intern, Backend</span><span class="experience__dates"><time datetime="2025-06">2025</time></span><span class="experience__org">Walmart Global Tech</span><ul class="experience__notes" role="list"><li>Data pipelines across petabyte-scale backup systems.</li></ul></li>
+        <li><span>Software Engineer Intern, Cybersecurity</span><span class="experience__dates"><time datetime="2024-09">2024</time></span><span class="experience__org">Cyentia Institute</span><ul class="experience__notes" role="list"><li>High-throughput data ingestion for cybersecurity research.</li></ul></li>
+        <li><span>Software Engineer Intern, Backend</span><span class="experience__dates"><time datetime="2024-05">2024</time></span><span class="experience__org">SkyIT Services</span><ul class="experience__notes" role="list"><li>Backend APIs for a project-tracking tool, built for concurrent use.</li></ul></li>
+        <li><span>Math and CS Tutor</span><span class="experience__dates"><time datetime="2022-10">2022</time> – <time datetime="2024-05">2024</time></span><span class="experience__org">Academic Link</span><ul class="experience__notes" role="list"><li>Tutoring in linear algebra, multivariable calculus, calculus-based physics and C++.</li></ul></li>
+      </ol>
+      <p class="more"><a href="/resume.pdf">Full résumé (PDF)</a></p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+      <p><a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a></p>
+      <ul class="links" role="list">
+        <li><a href="https://github.com/ravonhenson">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/ravonhenson">LinkedIn</a></li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">ravon.tech</footer>
+  </main>
+</body>
 </html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction &amp; Lag Compensation Demo — Ravon Henson</title>
+  <meta name="description" content="A netcode demo: client-side prediction, server reconciliation, lag-compensated hit detection and dead reckoning under simulated latency and packet loss.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/prediction.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/prediction.html">
+  <meta property="og:title" content="Prediction &amp; Lag Compensation Demo — Ravon Henson">
+  <meta property="og:description" content="A netcode demo: client-side prediction, server reconciliation, lag-compensated hit detection and dead reckoning under simulated latency and packet loss.">
+  <!-- [OG IMAGE] A 1200×630 still from this project works best -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#backend">A · Backend &amp; networking</a></p>
+      <h1 class="project-head__title">Prediction &amp; Lag Compensation Demo</h1>
+      <p class="project-head__lede">Making an authoritative server feel instant over a slow connection: clients predict their own movement, the server corrects them, shots are checked against what the shooter actually saw, and remote entities are extrapolated between updates.</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>Planned</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>[LANGUAGE] · [TRANSPORT]</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd><a href="[REPO URL]">[REPO URL]</a></dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <div class="media__placeholder">[CAPTURE — predicted client vs server ghost, with prediction, reconciliation and latency toggles]</div>
+        <!-- Replace the placeholder with:
+        <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+          <source src="/assets/[NAME].mp4" type="video/mp4">
+        </video>
+        -->
+        <figcaption>[CAPTION — latency, packet loss, tick rate]</figcaption>
+      </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="section-title">Overview</h2>
+      <div class="prose">
+        <p>With an authoritative server, every action makes a round trip before it counts. At 100 ms or more, a naive client feels sluggish and shots that looked like hits miss. This demo implements the standard fixes and measures what each one buys.</p>
+        <p>[OVERVIEW — the setup: one server, several clients, a movement-and-shooting sandbox, and the debug views that make each technique visible]</p>
+      </div>
+    </section>
+    <section aria-labelledby="prediction">
+      <h2 id="prediction" class="section-title">Prediction &amp; reconciliation</h2>
+      <div class="prose">
+        <p>[PREDICTION — clients apply their own input immediately, the server stays authoritative, and clients replay unacknowledged input when a correction arrives; how corrections are smoothed]</p>
+      </div>
+    </section>
+    <section aria-labelledby="lagcomp">
+      <h2 id="lagcomp" class="section-title">Lag compensation</h2>
+      <div class="prose">
+        <p>[LAG COMPENSATION — the server keeps a short history of positions and checks each shot against the world as the shooter saw it; the rewind limit and its fairness trade-off]</p>
+      </div>
+    </section>
+    <section aria-labelledby="deadreckoning">
+      <h2 id="deadreckoning" class="section-title">Dead reckoning</h2>
+      <div class="prose">
+        <p>[DEAD RECKONING — remote entities are extrapolated from their last known state, and updates are sent only when the error passes a threshold; the same idea used by the DIS standard for networked simulation]</p>
+      </div>
+    </section>
+    <section aria-labelledby="targets">
+      <h2 id="targets" class="section-title">Targets</h2>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>Targets · not yet measured · 30 Hz tick · [HARDWARE]</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col" class="num">Target</th><th scope="col" class="num">Measured</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Input to on-screen response <small>Prediction on, 150 ms RTT</small></th><td class="num">≤ 1 frame</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Visible corrections <small>100 ms RTT, 1% loss</small></th><td class="num">≤ 1 / min</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Average correction distance <small>200 ms RTT, 2% loss</small></th><td class="num">≤ 10 cm</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Hits that match the shooter’s view <small>Up to 200 ms RTT</small></th><td class="num">≥ 99%</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Bandwidth saved by dead reckoning <small>vs. every-tick updates</small></th><td class="num">≥ 50%</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Dead reckoning position error <small>Before an update is sent</small></th><td class="num">≤ 0.5 m</td><td class="num">[VALUE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method" class="section-title">Method</h2>
+      <div class="prose">
+        <p>[METHOD — simulated latency, jitter and loss; bot input scripts; how each metric is measured and how to reproduce]</p>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations &amp; next</h2>
+      <div class="prose">
+        <p>[LIMITATIONS — where lag compensation becomes unfair, and how this feeds into the Distributed Authoritative Server]</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#backend">← Back to Backend &amp; networking</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>

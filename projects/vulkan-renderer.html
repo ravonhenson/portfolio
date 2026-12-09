@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vulkan Renderer — Ravon Henson</title>
+  <meta name="description" content="A real-time Vulkan renderer: PBR with IBL, cascaded shadow maps, clustered forward shading, SSAO, TAA and HDR tonemapping over heightmap terrain with LOD.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/vulkan-renderer.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/vulkan-renderer.html">
+  <meta property="og:title" content="Vulkan Renderer — Ravon Henson">
+  <meta property="og:description" content="A real-time Vulkan renderer: PBR with IBL, cascaded shadow maps, clustered forward shading, SSAO, TAA and HDR tonemapping over heightmap terrain with LOD.">
+  <!-- [OG IMAGE] A 1200×630 still from this project works best -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#rendering">B · Real-time rendering</a></p>
+      <h1 class="project-head__title">Vulkan Renderer</h1>
+      <p class="project-head__lede">A real-time renderer built on Vulkan, with physically based shading and a full modern frame: shadows, clustered lighting, ambient occlusion, temporal anti-aliasing and HDR output, over heightmap terrain with level of detail.</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>Complete · still evolving</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>[LANGUAGE] · Vulkan</dd>
+        </div>
+        <div>
+          <dt>Target</dt>
+          <dd>240 fps at 1080p</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd><a href="[REPO URL]">[REPO URL]</a></dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <div class="media__placeholder">[CAPTURE — terrain fly-over, 10–20 s loop]</div>
+        <!-- Replace the placeholder with:
+        <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+          <source src="/assets/[NAME].mp4" type="video/mp4">
+        </video>
+        -->
+        <figcaption>[CAPTION — scene, resolution, frame time]</figcaption>
+      </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="section-title">Overview</h2>
+      <div class="prose">
+        <p>[OVERVIEW — what the renderer is for, the scene it targets, and the goals that shaped it]</p>
+      </div>
+    </section>
+    <section aria-labelledby="features">
+      <h2 id="features" class="section-title">Feature set</h2>
+      <ul class="tags" role="list" aria-label="Features">
+        <li>PBR + IBL</li>
+        <li>Cascaded shadow maps</li>
+        <li>Clustered forward shading</li>
+        <li>SSAO</li>
+        <li>TAA</li>
+        <li>HDR tonemapping</li>
+        <li>Heightmap terrain + LOD</li>
+      </ul>
+    </section>
+    <section aria-labelledby="frame">
+      <h2 id="frame" class="section-title">Frame breakdown</h2>
+      <div class="prose">
+        <p>[FRAME WALKTHROUGH — the passes in order, what each produces, and what the next one consumes]</p>
+      </div>
+      <div class="breakdown" role="img" aria-label="Target GPU frame time by pass, in milliseconds, against a 4.2 ms budget: Shadows 0.8, Clusters 0.1, SSAO 0.3, Forward 1.4, TAA 0.2, Tonemap 0.1, Other 0.3, headroom 1.0. Not yet measured.">
+        <div class="breakdown__label"><span>Target frame · 3.2 of 4.2 ms (240 fps)</span><span>RTX 4070 Super · 1920×1080</span></div>
+        <!-- Targets, not measurements. Bar width = the 4.2 ms budget; flex-grow = ms per pass. -->
+        <div class="breakdown__bar"><span style="flex-grow: 0.8"></span><span style="flex-grow: 0.1"></span><span style="flex-grow: 0.3"></span><span style="flex-grow: 1.4"></span><span style="flex-grow: 0.2"></span><span style="flex-grow: 0.1"></span><span style="flex-grow: 0.3"></span><span class="breakdown__headroom" style="flex-grow: 1.0"></span></div>
+        <ul class="breakdown__legend" role="list"><li>Shadows <b>0.8</b></li><li>Clusters <b>0.1</b></li><li>SSAO <b>0.3</b></li><li>Forward <b>1.4</b></li><li>TAA <b>0.2</b></li><li>Tonemap <b>0.1</b></li><li>Other <b>0.3</b></li><li class="breakdown__headroom">Headroom <b>1.0</b></li></ul>
+      </div>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>GPU time per pass, from timestamp queries. Targets set; measurements pending. RTX 4070 Super · 1920×1080 · [DRIVER / OS]</caption>
+          <thead>
+            <tr><th scope="col">Pass</th><th scope="col" class="num">Target (ms)</th><th scope="col" class="num">Measured (ms)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cascaded shadow maps (4 cascades)</th><td class="num">≤ 0.8</td><td class="num">[ms]</td></tr>
+            <tr><th scope="row">Light clustering</th><td class="num">≤ 0.1</td><td class="num">[ms]</td></tr>
+            <tr><th scope="row">SSAO (half resolution)</th><td class="num">≤ 0.3</td><td class="num">[ms]</td></tr>
+            <tr><th scope="row">Terrain + forward shading (PBR + IBL)</th><td class="num">≤ 1.4</td><td class="num">[ms]</td></tr>
+            <tr><th scope="row">TAA</th><td class="num">≤ 0.2</td><td class="num">[ms]</td></tr>
+            <tr><th scope="row">HDR tonemapping</th><td class="num">≤ 0.1</td><td class="num">[ms]</td></tr>
+            <tr><th scope="row">Everything else (UI, copies, present)</th><td class="num">≤ 0.3</td><td class="num">[ms]</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Frame total</th><td class="num">≤ 3.2</td><td class="num">[ms]</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="targets">
+      <h2 id="targets" class="section-title">Targets</h2>
+      <div class="prose">
+        <p>The frame budget is 4.2 ms: 240 fps at 1920×1080 on an RTX 4070 Super, enough to drive a 240 Hz display. The passes above are planned to use 3.2 ms of it, leaving 1.0 ms of headroom.</p>
+      </div>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>Targets · not yet measured · RTX 4070 Super · 1920×1080</caption>
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col" class="num">Target</th><th scope="col" class="num">Measured</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">GPU frame time, average</th><td class="num">≤ 3.2 ms</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">GPU frame time, 99th percentile</th><td class="num">≤ 4.2 ms</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">CPU frame time (record + submit)</th><td class="num">≤ 1.5 ms</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Frames over 8.3 ms after warm-up</th><td class="num">0</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Dynamic lights in view at target</th><td class="num">≥ 2,000</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Terrain visible <small>No visible LOD popping</small></th><td class="num">≥ 16 km²</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">GPU memory</th><td class="num">≤ 2 GB</td><td class="num">[VALUE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture" class="section-title">Architecture</h2>
+      <div class="prose">
+        <p>[ARCHITECTURE — frame graph or pass ordering, resource and descriptor management, synchronization, frames in flight]</p>
+      </div>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results" class="section-title">Results</h2>
+      <div class="prose">
+        <p>[RESULTS — what the numbers above mean, where the frame time goes, and the optimizations that mattered most]</p>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations &amp; next</h2>
+      <div class="prose">
+        <p>[LIMITATIONS — known artifacts, what you would change, and what comes next]</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#rendering">← Back to Real-time rendering</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>

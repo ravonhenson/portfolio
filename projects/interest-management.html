@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interest Management Demo — Ravon Henson</title>
+  <meta name="description" content="A multiplayer interest management demo: deciding which entities each client receives updates about.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/interest-management.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/interest-management.html">
+  <meta property="og:title" content="Interest Management Demo — Ravon Henson">
+  <meta property="og:description" content="A multiplayer interest management demo: deciding which entities each client receives updates about.">
+  <!-- [OG IMAGE] A 1200×630 still from this project works best -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#backend">A · Backend &amp; networking</a></p>
+      <h1 class="project-head__title">Interest Management Demo</h1>
+      <p class="project-head__lede">[LEDE — one or two sentences: how the server decides which entities each client hears about, and what it saves]</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>In progress</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>[LANGUAGE] · [TRANSPORT]</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd><a href="[REPO URL]">[REPO URL]</a></dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <div class="media__placeholder">[CAPTURE — per-client relevance areas drawn over the world, with live bandwidth]</div>
+        <!-- Replace the placeholder with:
+        <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
+          <source src="/assets/[NAME].mp4" type="video/mp4">
+        </video>
+        -->
+        <figcaption>[CAPTION — client count, tick rate]</figcaption>
+      </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="section-title">Overview</h2>
+      <div class="prose">
+        <p>[OVERVIEW — the problem: why sending every entity to every client doesn't scale]</p>
+      </div>
+    </section>
+    <section aria-labelledby="approach">
+      <h2 id="approach" class="section-title">Approach</h2>
+      <div class="prose">
+        <p>[APPROACH — spatial partitioning, relevance rules, update priority and rate, and how entering and leaving relevance is handled]</p>
+      </div>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results" class="section-title">Results</h2>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>[CLIENT COUNT] clients · [ENTITY COUNT] entities · [TICK RATE] Hz · [HARDWARE]</caption>
+          <thead>
+            <tr><th scope="col">Condition</th><th scope="col" class="num">Bandwidth per client</th><th scope="col" class="num">Entities sent per tick</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Without interest management</th><td class="num">[VALUE]</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">With interest management</th><td class="num">[VALUE]</td><td class="num">[VALUE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method" class="section-title">Method</h2>
+      <div class="prose">
+        <p>[METHOD — how load was generated (bot clients), simulated latency and loss, and how each number was measured]</p>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations &amp; next</h2>
+      <div class="prose">
+        <p>[LIMITATIONS — edge cases and what comes next, e.g. how this feeds into the flagship service]</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#backend">← Back to Backend &amp; networking</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>
