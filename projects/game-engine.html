@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiplayer Game Engine — Ravon Henson</title>
+  <meta name="description" content="A C++20 multiplayer engine and a measured study of all-to-all UDP replication: 1,152 simulated players on one authoritative server at 60 Hz, with 11.5 ms p99 dispatch.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/game-engine.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/game-engine.html">
+  <meta property="og:title" content="Multiplayer Game Engine — Ravon Henson">
+  <meta property="og:description" content="A C++20 multiplayer engine and a measured study of all-to-all UDP replication: 1,152 simulated players on one authoritative server at 60 Hz, with 11.5 ms p99 dispatch.">
+  <meta property="og:image" content="https://ravon.tech/assets/game-engine/cinder-gate.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=4">
+  <script type="module" src="/main.js?v=3"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#backend">Game services</a></p>
+      <h1 class="project-head__title">Multiplayer Game Engine</h1>
+      <p class="project-head__lede">A C++20 engine built around one question: how many players can share a single fight when everyone needs everyone else’s position, every tick? So far, 1,152 simulated players on one server.</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>In progress</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>C++20 · UDP · Vulkan</dd>
+        </div>
+        <div>
+          <dt>Platforms</dt>
+          <dd>Server on Linux and macOS · renderer on macOS</dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <img src="/assets/game-engine/cinder-gate.jpg" alt="Red-plumed soldiers carrying banners toward a broken castle gate at sunset, with a blue army and a citadel beyond it" width="1600" height="900">
+        <figcaption>Cinder Gate, an 8,192-soldier siege replayed in the engine’s renderer. This is separate from the network tests.</figcaption>
+      </figure>
+
+    <section aria-labelledby="question">
+      <h2 id="question" class="section-title">The question</h2>
+      <div class="prose">
+        <p>Large multiplayer games usually save bandwidth by sending each player only what is nearby. That stops helping when everyone is nearby. In this siege, two armies push through an 8-metre gap in a castle wall, and every player needs the other N−1 positions on every tick. The work grows with the square of the player count.</p>
+        <p>I wanted to know how far one ordinary server could go without hiding that cost. It never drops distant players or lowers the update rate. At 1,152 players and 60 Hz, that is about 80 million position updates a second.</p>
+      </div>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results" class="section-title">Results</h2>
+      <figure class="metrics">
+        <dl class="tiles tiles--measured">
+          <div><dt>Simulated players, one server</dt><dd>1,152</dd></div>
+          <div><dt>Tick rate, full roster to everyone (Hz)</dt><dd>60</dd></div>
+          <div><dt>p99 dispatch, slowest run (ms)</dt><dd>11.5</dd></div>
+          <div><dt>Server transmit (Gbit/s)</dt><dd>2.7</dd></div>
+        </dl>
+        <svg class="chart" viewBox="0 -24 600 212" role="img" aria-labelledby="engine-chart-title">
+          <title id="engine-chart-title">Slowest dispatch p99 across three five-minute trials at each player count: 7.2 ms at 864 players, 9.1 ms at 960 and 11.5 ms at 1,152, against a 25 ms budget. In 11-second trials the slowest p99 was 16.9 ms at 1,296 players and 23.4 ms at 1,440.</title>
+          <line class="grid" x1="56" y1="112.0" x2="590" y2="112.0"/>
+          <line class="grid" x1="56" y1="64.0" x2="590" y2="64.0"/>
+          <text x="48" y="164.0" text-anchor="end">0</text>
+          <text x="48" y="116.0" text-anchor="end">10</text>
+          <text x="48" y="68.0" text-anchor="end">20</text>
+          <text x="48" y="20.0" text-anchor="end">30</text>
+          <text x="56" y="-2" text-anchor="start">p99 dispatch (ms)</text>
+          <text x="56.0" y="178" text-anchor="start">0</text>
+          <text x="234.0" y="178" text-anchor="middle">500</text>
+          <text x="412.0" y="178" text-anchor="middle">1,000</text>
+          <text x="590.0" y="178" text-anchor="end">1,500 players</text>
+          <line class="budget" x1="56" y1="40.0" x2="590" y2="40.0"/>
+          <text x="62" y="34.0" text-anchor="start">Budget · 25 ms</text>
+          <line class="axis" x1="56" y1="160" x2="590" y2="160"/>
+          <line class="axis" x1="56" y1="16" x2="56" y2="160"/>
+          <polyline class="series" points="363.6,125.6 397.8,116.2 466.1,105.0"/>
+          <circle class="point" cx="363.6" cy="125.6" r="4"/>
+          <circle class="point" cx="397.8" cy="116.2" r="4"/>
+          <circle class="point" cx="466.1" cy="105.0" r="4"/>
+          <text x="355.6" y="121.6" text-anchor="end">864 · 7.2</text>
+          <text x="474.1" y="123.0" text-anchor="start">1,152 · 11.5</text>
+          <circle class="target" cx="517.4" cy="79.1" r="4"/>
+          <circle class="target" cx="568.6" cy="47.7" r="4"/>
+          <text x="558.6" y="60.0" text-anchor="end">1,440 · 23.4</text>
+        </svg>
+        <figcaption>Measured on EC2 c7i.xlarge · slowest of three passing trials at each count · filled: five minutes, hollow: 11 seconds with more client machines · tiles show 1,152 · December 2026</figcaption>
+      </figure>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>Five-minute trials at 60 Hz, three per player count. Every command, state checksum and update had to be correct.</caption>
+          <thead>
+            <tr><th scope="col">Players</th><th scope="col" class="num">864</th><th scope="col" class="num">960</th><th scope="col" class="num">1,152</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Trials passed</th><td class="num">3/3</td><td class="num">3/3</td><td class="num">3/3</td></tr>
+            <tr><th scope="row">p99 dispatch, slowest run (ms)</th><td class="num">7.2</td><td class="num">9.1</td><td class="num">11.5</td></tr>
+            <tr><th scope="row">Slowest single tick (ms)</th><td class="num">10.5</td><td class="num">12.7</td><td class="num">13.3</td></tr>
+            <tr><th scope="row">Server CPU, share of one core</th><td class="num">40–42%</td><td class="num">53%</td><td class="num">63–65%</td></tr>
+            <tr><th scope="row">Server transmit (Gbit/s)</th><td class="num">1.52</td><td class="num">1.90</td><td class="num">2.70</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>In shorter, 11-second trials, 1,440 players also passed 3 of 3, with a slowest p99 of 23.4 ms. That is close to the edge: the server used 91% of a core, sent 4.0 Gbit/s, and on some ticks had no time left to wait for new input. I haven’t confirmed 1,440 over five minutes, so 1,152 is still the number I stand behind.</p>
+        <p>1,440 had failed every trial at first, and it looked like the server’s limit. It wasn’t. My simulated clients couldn’t keep up, so they acknowledged late, and the server buried itself in resends. Spreading the same players over six client processes on three machines, instead of four on two, fixed it. It passed with or without a new cap on resends, so the extra client capacity made the difference.</p>
+      </div>
+    </section>
+    <section aria-labelledby="replication">
+      <h2 id="replication" class="section-title">How a tick works</h2>
+      <figure class="flowmap">
+        <svg fill="currentColor" font-size="12" class="diagram diagram--wide" viewBox="0 0 640 204" role="img" aria-labelledby="dw-title">
+          <title id="dw-title">Clients send movement commands to one authoritative server. At each 60 Hz cutoff the server seals the inputs, steps the simulation once, encodes one snapshot and sends the whole roster to every player over UDP. Recent ticks are kept in a 32-tick history. Clients acknowledge snapshots, predict their own soldier and interpolate the rest. Client and server share the same ECS and collision code.</title>
+          <defs><marker id="ah-w" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+          <a href="#prediction"><rect fill="none" stroke="currentColor" class="box" x="10" y="20" width="170" height="52" rx="6"/><text class="t" x="95.0" y="43.0" text-anchor="middle">Prediction</text><text class="s" x="95.0" y="60.0" text-anchor="middle">own soldier, replayed</text></a>
+          <a href="#rendering"><rect fill="none" stroke="currentColor" class="box" x="10" y="84" width="170" height="52" rx="6"/><text class="t" x="95.0" y="107.0" text-anchor="middle">Vulkan renderer</text><text class="s" x="95.0" y="124.0" text-anchor="middle">everyone, interpolated</text></a>
+          <a href="#replication"><rect fill="none" stroke="currentColor" class="box" x="290" y="20" width="180" height="116" rx="6"/><text class="t" x="380.0" y="82.0" text-anchor="middle"></text></a>
+          <text class="t" x="380" y="42" text-anchor="middle">Authoritative server</text>
+          <text class="s" x="380" y="64" text-anchor="middle">seal inputs</text>
+          <text class="s" x="380" y="82" text-anchor="middle">step once</text>
+          <text class="s" x="380" y="100" text-anchor="middle">encode once</text>
+          <text class="s" x="380" y="118" text-anchor="middle">send to all N</text>
+          <a href="#replication"><rect fill="none" stroke="currentColor" class="box" x="540" y="52" width="90" height="52" rx="6"/><text class="t" x="585.0" y="75.0" text-anchor="middle">History</text><text class="s" x="585.0" y="92.0" text-anchor="middle">32 ticks</text></a>
+          <path fill="none" stroke="currentColor" class="flow" d="M180 46 H290" marker-end="url(#ah-w)"/>
+          <text class="s" x="235" y="40" text-anchor="middle">commands</text>
+          <path fill="none" stroke="currentColor" class="flow" d="M290 104 H180" marker-end="url(#ah-w)"/>
+          <text class="s" x="235" y="98" text-anchor="middle">full roster</text>
+          <text class="s" x="235" y="120" text-anchor="middle">60 Hz UDP</text>
+          <path fill="none" stroke="currentColor" class="flow" d="M470 78 H540" marker-end="url(#ah-w)"/>
+          <text class="s" x="505" y="72" text-anchor="middle">publish</text>
+          <rect fill="none" stroke="currentColor" stroke-dasharray="4 4" class="engine" x="10" y="156" width="620" height="38" rx="6"/>
+          <text class="s" x="320" y="179" text-anchor="middle">Shared by client and server · ECS · deterministic integer movement and collision</text>
+        </svg>
+        <svg fill="currentColor" font-size="12" class="diagram diagram--tall" viewBox="0 0 300 368" role="img" aria-labelledby="dt-title">
+          <title id="dt-title">Clients send movement commands to one authoritative server. At each 60 Hz cutoff the server seals the inputs, steps the simulation once, encodes one snapshot and sends the whole roster to every player over UDP. Recent ticks are kept in a 32-tick history. Clients acknowledge snapshots, predict their own soldier and interpolate the rest. Client and server share the same ECS and collision code.</title>
+          <defs><marker id="ah-t" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+          <a href="#prediction"><rect fill="none" stroke="currentColor" class="box" x="20" y="8" width="125" height="52" rx="6"/><text class="t" x="82.5" y="31.0" text-anchor="middle">Prediction</text><text class="s" x="82.5" y="48.0" text-anchor="middle">own soldier</text></a>
+          <a href="#rendering"><rect fill="none" stroke="currentColor" class="box" x="155" y="8" width="125" height="52" rx="6"/><text class="t" x="217.5" y="31.0" text-anchor="middle">Renderer</text><text class="s" x="217.5" y="48.0" text-anchor="middle">everyone else</text></a>
+          <path fill="none" stroke="currentColor" class="flow" d="M82 60 V120" marker-end="url(#ah-t)"/>
+          <text class="s" x="90" y="94" text-anchor="start">commands</text>
+          <path fill="none" stroke="currentColor" class="flow" d="M218 120 V60" marker-end="url(#ah-t)"/>
+          <text class="s" x="226" y="94" text-anchor="start">full roster</text>
+          <a href="#replication"><rect fill="none" stroke="currentColor" class="box" x="20" y="120" width="260" height="108" rx="6"/><text class="t" x="150.0" y="178.0" text-anchor="middle"></text></a>
+          <text class="t" x="150" y="142" text-anchor="middle">Authoritative server · 60 Hz</text>
+          <text class="s" x="150" y="162" text-anchor="middle">seal inputs · step once</text>
+          <text class="s" x="150" y="182" text-anchor="middle">encode once</text>
+          <text class="s" x="150" y="202" text-anchor="middle">send to all N over UDP</text>
+          <path fill="none" stroke="currentColor" class="flow" d="M150 228 V262" marker-end="url(#ah-t)"/>
+          <text class="s" x="158" y="249" text-anchor="start">publish</text>
+          <a href="#replication"><rect fill="none" stroke="currentColor" class="box" x="20" y="262" width="260" height="44" rx="6"/><text class="t" x="150.0" y="288.0" text-anchor="middle">History · 32 ticks</text></a>
+          <rect fill="none" stroke="currentColor" stroke-dasharray="4 4" class="engine" x="20" y="322" width="260" height="38" rx="6"/>
+          <text class="s" x="150" y="345" text-anchor="middle">Shared · ECS and integer collision</text>
+        </svg>
+        <figcaption>One tick, all to all</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Each tick has a fixed deadline. The server collects one movement command per player, closes the inputs, steps the world once and encodes one snapshot that every player receives. A slow client never holds up the simulation.</p>
+        <p>UDP can lose packets, so clients acknowledge each complete snapshot. The server resends a missing one at the next two ticks, and stops accepting acknowledgements 50 ms after the tick’s deadline. The last 32 ticks stay in a history buffer, which will later support lag compensation.</p>
+        <p>Positions are packed into 4 bytes per player instead of 8, with no loss of precision, because all movement lands on a 5 mm grid. At 145 players that let the whole roster fit in one packet, and median p99 dispatch on my laptop fell from 6.0 to 4.0 ms.</p>
+      </div>
+    </section>
+    <section aria-labelledby="bottleneck">
+      <h2 id="bottleneck" class="section-title">The bottleneck was the socket buffers</h2>
+      <div class="prose">
+        <p>In my first EC2 study, longer runs were already failing at 144 players, while the server used less than a quarter of one core. Computing the tick was never the slow part. The server sends a whole tick in one burst, and that burst was filling the operating system’s send buffer.</p>
+        <p>Raising the send buffer exposed the next limit. Player commands arrived while the server was still sending, and overflowed the receive buffer. Dispatch times still looked healthy, so a latency number alone would have passed a server that was losing inputs. That is why a trial only counts when every command and update is accounted for.</p>
+        <p>The comparison below changes only the receive buffer, on a virtual network on one machine.</p>
+      </div>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>Three 11-second trials per setting · Linux VM on an Apple M5</caption>
+          <thead>
+            <tr><th scope="col">Players</th><th scope="col" class="num">416 KiB buffer</th><th scope="col" class="num">2 MiB buffer</th><th scope="col" class="num">Commands lost, 416 KiB</th><th scope="col" class="num">Commands lost, 2 MiB</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">576</th><td class="num">1/3 passed</td><td class="num">3/3 passed</td><td class="num">64</td><td class="num">0</td></tr>
+            <tr><th scope="row">768</th><td class="num">0/3 passed</td><td class="num">3/3 passed</td><td class="num">5,772</td><td class="num">0</td></tr>
+            <tr><th scope="row">864</th><td class="num">0/3 passed</td><td class="num">3/3 passed</td><td class="num">8,147</td><td class="num">0</td></tr>
+            <tr><th scope="row">960</th><td class="num">0/3 passed</td><td class="num">3/3 passed</td><td class="num">12,963</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The final EC2 setup combined larger buffers with smaller snapshots, batched sends and reading inputs between sends. Those changed together, so I can’t credit the jump to 1,152 to any one of them.</p>
+      </div>
+    </section>
+    <section aria-labelledby="prediction">
+      <h2 id="prediction" class="section-title">Prediction and reconciliation</h2>
+      <figure class="media">
+        <img src="/assets/game-engine/prediction.jpg" alt="A highlighted soldier in the front rank with a diagnostics overlay showing a 35 mm prediction error" width="1600" height="900" loading="lazy">
+        <figcaption>A live 64-player match. The ring marks the last position the server confirmed. The pink diamond marks a 35 mm correction.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>In the playable client, your soldier moves as soon as you press a key, using the same integer movement and collision code as the server. When the server’s answer differs, the client goes back to the confirmed position and replays the inputs sent since. Other players are shown slightly in the past and blended between confirmed ticks.</p>
+      </div>
+    </section>
+    <section aria-labelledby="rendering">
+      <h2 id="rendering" class="section-title">Drawing 8,192 soldiers</h2>
+      <figure class="media">
+        <img src="/assets/game-engine/overview.jpg" alt="Overhead view of two armies of 4,096 soldiers meeting at a castle wall" width="1600" height="900" loading="lazy">
+        <figcaption>The original daylight scene, with all 8,192 soldiers in view.</figcaption>
+      </figure>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>Daylight scene, same recording and camera · 1600 × 900 · Apple M5 · Vulkan through MoltenVK</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col" class="num">Draw calls</th><th scope="col" class="num">p99 frame (ms)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">One draw per soldier</th><td class="num">16,429</td><td class="num">16.55</td></tr>
+            <tr><th scope="row">GPU instancing</th><td class="num">49</td><td class="num">8.70</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The Cinder Gate scene at the top of this page adds a sunset sky, firelight, haze and three kinds of soldier. From its gate camera, it takes 69 draw calls with a p99 frame time of 8.7 ms, about the same as the daylight scene from the same view.</p>
+        <p>I also tried indirect draws, GPU culling and occlusion culling. None clearly beat plain instancing, so I kept the simplest version.</p>
+      </div>
+    </section>
+    <section aria-labelledby="foundations">
+      <h2 id="foundations" class="section-title">Under the game</h2>
+      <div class="prose">
+        <p>The engine has its own entity component system, which stores entities with the same components together in 16 KiB chunks. In a benchmark of 8,192 entities, a movement pass took 3.4 µs, compared with 6.5 µs for the sparse-set alternative I tested.</p>
+        <p>The simulation is deterministic. The same recorded inputs produce identical checksums on Linux and macOS, which is what lets the network tests prove that every client ended up with the right state. A small sawmill demo runs on the same code to keep siege rules out of the engine.</p>
+      </div>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method" class="section-title">Method</h2>
+      <div class="prose">
+        <p>The capacity tests ran on 27 December 2026 on three c7i.xlarge EC2 instances: one server and two machines running simulated players. The 1,296 and 1,440 trials added a third client machine. Each player had its own UDP socket and replayed recorded movement. The tests added 3–7 ms of delay and deliberately dropped a packet every 13 ticks.</p>
+        <p>Dispatch time runs from a tick’s input deadline until its first send to every player finishes, using only the server’s clock. A trial passes when p99 is under 25 ms and every input, checksum, acknowledgement and update is correct, including during warm-up.</p>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations and next</h2>
+      <div class="prose">
+        <p>These are simulated players who move and collide. There is no combat yet, and the tests ran inside one data centre. Dispatch time also leaves out delivery: in the five-minute runs, the group of clients that included the dropped packets had a p99 of 35–36 ms to receive a complete tick. The runs at 960 players and above used burst network capacity, so five minutes doesn’t prove they would hold indefinitely.</p>
+        <p>Next, I’ll run 1,440 for five minutes and make the server survive a full send buffer. Then I’ll try delta snapshots and parallel sends, and add combat. Splitting the fight across several servers comes after that, with this single server as the baseline.</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#backend">← Back to Game services</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>

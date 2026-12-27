@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Player Identity &amp; Matchmaking Service — Ravon Henson</title>
+  <meta name="description" content="A game backend service: player accounts and sign-in, session tokens game servers verify locally, and skill-based matchmaking that hands lobbies to an authoritative server.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ravon.tech/projects/player-services.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravon.tech/projects/player-services.html">
+  <meta property="og:title" content="Player Identity &amp; Matchmaking Service — Ravon Henson">
+  <meta property="og:description" content="A game backend service: player accounts and sign-in, session tokens game servers verify locally, and skill-based matchmaking that hands lobbies to an authoritative server.">
+  <!-- [OG IMAGE] A 1200×630 still from this project works best -->
+  <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script type="module" src="/main.js?v=3"></script>
+</head>
+<body>
+  <main class="page project-page">
+    <a class="back" href="/">← Ravon Henson</a>
+
+    <header class="project-head">
+      <p class="project-head__crumb"><a href="/#backend">Game services</a></p>
+      <h1 class="project-head__title">Player Identity &amp; Matchmaking Service</h1>
+      <p class="project-head__lede">Everything a player touches before the match starts: signing in, staying signed in, and being put into a fair match on a server that’s ready for them.</p>
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>Planned</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>[LANGUAGE] · [DATASTORE]</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd><a href="[REPO URL]">[REPO URL]</a></dd>
+        </div>
+      </dl>
+    </header>
+
+      <figure class="media">
+        <div class="media__placeholder">[CAPTURE — load test dashboard: sign-ins per second, p99 latency, queue depth, a node being killed]</div>
+        <figcaption>[CAPTION — load, node count, hardware]</figcaption>
+      </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="section-title">Overview</h2>
+      <div class="prose">
+        <p>Identity is the one service every player hits, and it fails at the worst moment: launch day, a free weekend, a patch going live. This project is the pre-match backend for an online game, built to stay correct and fast at those peaks.</p>
+        <p>[OVERVIEW — the pieces: account service, token issuer, session store, matchmaker, and the handoff to the Distributed Authoritative Server]</p>
+      </div>
+    </section>
+    <section aria-labelledby="identity">
+      <h2 id="identity" class="section-title">Identity &amp; tokens</h2>
+      <div class="prose">
+        <p>[IDENTITY — sign-in flow, short-lived signed tokens and refresh, key rotation, and why game servers verify tokens locally instead of calling back on every connection]</p>
+      </div>
+    </section>
+    <section aria-labelledby="sessions">
+      <h2 id="sessions" class="section-title">Sessions</h2>
+      <div class="prose">
+        <p>[SESSIONS — where session state lives, how it survives a node failure, revocation, and reconnecting a dropped player to the same match]</p>
+      </div>
+    </section>
+    <section aria-labelledby="matchmaking">
+      <h2 id="matchmaking" class="section-title">Matchmaking</h2>
+      <div class="prose">
+        <p>[MATCHMAKING — skill and latency buckets, widening the search over time, and reserving an authoritative server before the lobby is announced]</p>
+      </div>
+    </section>
+    <section aria-labelledby="failure">
+      <h2 id="failure" class="section-title">Load &amp; failure</h2>
+      <div class="prose">
+        <p>[LOAD — login storms, rate limiting and load shedding that turns players away politely instead of failing everyone, retries with backoff, and what happens when a node or the datastore goes down]</p>
+      </div>
+    </section>
+    <section aria-labelledby="targets">
+      <h2 id="targets" class="section-title">Targets</h2>
+      <div class="data-wrap">
+        <table class="data">
+          <caption>Targets · not yet measured · [HARDWARE]</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col" class="num">Target</th><th scope="col" class="num">Measured</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Concurrent sessions <small>Steady state</small></th><td class="num">1M</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Sign-ins per second <small>Sustained</small></th><td class="num">≥ 5,000</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">p99 sign-in latency <small>At 5,000 / s</small></th><td class="num">≤ 100 ms</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">p99 token check on a game server <small>Local, no network call</small></th><td class="num">≤ 1 ms</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">p99 sign-in during a login storm <small>10× normal load for 5 min</small></th><td class="num">≤ 250 ms</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">p95 time to match <small>At 10,000 players in queue</small></th><td class="num">≤ 30 s</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Sessions lost when a node fails <small>One of three nodes killed</small></th><td class="num">0</td><td class="num">[VALUE]</td></tr>
+            <tr><th scope="row">Recovery after a node fails</th><td class="num">≤ 5 s</td><td class="num">[VALUE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method" class="section-title">Method</h2>
+      <div class="prose">
+        <p>[METHOD — load generator, simulated player behaviour, how latency is measured, how failures are injected, and how to reproduce]</p>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits" class="section-title">Limitations &amp; next</h2>
+      <div class="prose">
+        <p>[LIMITATIONS — what is simplified compared with a production platform, and what comes next]</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Project">
+      <a href="/#backend">← Back to Game services</a>
+      <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
+    </nav>
+  </main>
+</body>
+</html>

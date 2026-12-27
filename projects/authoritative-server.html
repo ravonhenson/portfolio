@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Distributed Authoritative Server — Ravon Henson</title>
-  <meta name="description" content="A distributed authoritative server in C++ for thousands of concurrent players in one dense battlefield: parallel simulation, adaptive partitioning, distributed entity ownership and bandwidth-efficient replication.">
+  <meta name="description" content="A distributed authoritative server for a Godot-based castle siege game, built for thousands of concurrent players in one dense fight: parallel simulation, adaptive partitioning, distributed entity ownership and bandwidth-efficient replication.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
@@ -13,24 +13,24 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ravon.tech/projects/authoritative-server.html">
   <meta property="og:title" content="Distributed Authoritative Server — Ravon Henson">
-  <meta property="og:description" content="A distributed authoritative server in C++ for thousands of concurrent players in one dense battlefield: parallel simulation, adaptive partitioning, distributed entity ownership and bandwidth-efficient replication.">
+  <meta property="og:description" content="A distributed authoritative server for a Godot-based castle siege game, built for thousands of concurrent players in one dense fight: parallel simulation, adaptive partitioning, distributed entity ownership and bandwidth-efficient replication.">
   <!-- [OG IMAGE] A 1200×630 still from this project works best -->
   <meta property="og:image" content="https://ravon.tech/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
-  <script type="module" src="/main.js"></script>
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script type="module" src="/main.js?v=3"></script>
 </head>
 <body>
   <main class="page project-page">
     <a class="back" href="/">← Ravon Henson</a>
 
     <header class="project-head">
-      <p class="project-head__crumb"><a href="/#backend">A · Backend &amp; networking</a></p>
+      <p class="project-head__crumb"><a href="/#backend">Game services</a></p>
       <h1 class="project-head__title">Distributed Authoritative Server</h1>
-      <p class="project-head__lede">An authoritative server in C++ for thousands of concurrent players in one dense, constantly interacting battlefield, scaled across CPU cores and physical machines without missing a tick.</p>
+      <p class="project-head__lede">An authoritative server for a castle siege game on a Godot fork, built for thousands of concurrent players in one dense, constantly interacting fight, scaled across CPU cores and physical machines without missing a tick.</p>
       <dl class="facts">
         <div>
           <dt>Status</dt>
@@ -38,7 +38,7 @@
         </div>
         <div>
           <dt>Stack</dt>
-          <dd>C++ · [TRANSPORT]</dd>
+          <dd>C++ · Godot fork · [TRANSPORT]</dd>
         </div>
         <div>
           <dt>Source</dt>
@@ -48,7 +48,7 @@
     </header>
 
       <figure class="media">
-        <div class="media__placeholder">[CAPTURE — battlefield view, colored by partition and entity owner]</div>
+        <div class="media__placeholder">[CAPTURE — siege view, colored by partition and entity owner]</div>
         <!-- Replace the placeholder with:
         <video data-loop controls muted playsinline preload="metadata" poster="/assets/[NAME]-poster.webp" width="1920" height="1080">
           <source src="/assets/[NAME].mp4" type="video/mp4">
@@ -62,7 +62,7 @@
       <div class="prose">
         <p>The server is built on four ideas: parallel simulation, adaptive workload partitioning, distributed entity ownership and bandwidth-efficient state replication.</p>
         <p>The project investigates and benchmarks new ways to scale real-time simulation across CPU cores and physical machines while keeping strict tick deadlines, low network latency and a consistent world state, even as players crowd into the same place.</p>
-        <p>[OVERVIEW — target scale, tick rate, and what “thousands of players in one battlefield” means here]</p>
+        <p>[OVERVIEW — target scale, tick rate, and what “thousands of players in one siege” means here]</p>
       </div>
     </section>
     <section aria-labelledby="problem">
@@ -179,7 +179,7 @@
     </section>
 
     <nav class="pager" aria-label="Project">
-      <a href="/#backend">← Back to Backend &amp; networking</a>
+      <a href="/#backend">← Back to Game services</a>
       <a href="mailto:ravon@ravon.tech">ravon@ravon.tech</a>
     </nav>
   </main>
